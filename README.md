@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevPulse
 
-## Getting Started
+DevPulse is a live developer dashboard that gives you an instant snapshot of what's happening in your tech stack. Select a stack (React, Java, Python, or Rust) and see real-time data across five categories:
 
-First, run the development server:
+- 🔥 **Trending Repos** — the most starred GitHub repositories created this week for your stack
+- 🛡️ **Recent CVEs** — known security vulnerabilities affecting your stack's packages
+- 📦 **NPM Packages** — popular npm packages related to your stack
+- ☕ **Maven Releases** — the latest Apache Maven release information
+- 📰 **Developer News** — today's top developer news headlines
+
+This project was built to explore and market [Ekkoe](https://ekkoe.vercel.app), an AI-powered platform that turns plain-language questions into live HTTP API endpoints.
+
+---
+
+## Requirements
+
+Before you begin, make sure you have the following installed on your computer:
+
+- [Node.js](https://nodejs.org) (version 18 or higher)
+- [Git](https://git-scm.com)
+- A free Ekkoe account and API key from [ekkoe.vercel.app](https://ekkoe.vercel.app)
+
+---
+
+## Setup
+
+### 1. Clone the repository
+
+Open a terminal and run:
+
+```bash
+git clone https://github.com/DanielsProjects1/DevPulse.git
+cd DevPulse/my-app
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+This downloads all the libraries the project needs. It may take a minute.
+
+### 3. Set up your environment variables
+
+Create a file called `.env.local` inside the `my-app` folder. You can do this by running:
+
+```bash
+echo "EKKOE_API_KEY=your_key_here" > .env.local
+```
+
+Replace `your_key_here` with your actual Ekkoe API key. You can find your key in your Ekkoe workspace under API settings.
+
+> ⚠️ Never share this file or commit it to GitHub. It contains your private API key.
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Open the app
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open your browser and go to: http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+You should see the DevPulse dashboard. Click the stack buttons at the top to switch between React, Java, Python, and Rust.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
+my-app/
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+├── app/
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+│   ├── api/              # Server-side API routes (data fetching)
 
-## Deploy on Vercel
+│   │   ├── github/       # GitHub trending repos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+│   │   ├── cves/         # Security vulnerabilities (OSV)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+│   │   ├── npm/          # NPM packages
+
+│   │   ├── maven/        # Maven releases (Ekkoe)
+
+│   │   └── ekkoe/        # Ekkoe-powered endpoints
+
+│   │       └── dev-news/ # Developer news headlines
+
+│   ├── layout.tsx        # Root layout
+
+│   └── page.tsx          # Home page
+
+├── components/           # UI components
+
+└── lib/                  # Shared types and utilities
+
+---
+
+## Data Sources
+
+| Card | Source |
+|---|---|
+| Trending Repos | [GitHub API](https://docs.github.com/en/rest) |
+| Recent CVEs | [OSV API](https://osv.dev) by Google |
+| NPM Packages | [NPM Registry API](https://registry.npmjs.org) |
+| Maven Releases | [Ekkoe](https://ekkoe.vercel.app) |
+| Developer News | [Ekkoe](https://ekkoe.vercel.app) |
+
+---
+
+## Built With
+
+- [Next.js](https://nextjs.org) — React framework
+- [Tailwind CSS](https://tailwindcss.com) — Styling
+- [Ekkoe](https://ekkoe.vercel.app) — AI-powered API platform
+- [Lucide](https://lucide.dev) — Icons
