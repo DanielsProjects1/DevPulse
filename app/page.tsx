@@ -59,7 +59,7 @@ export default function Home() {
           </div>
           <div className="bg-gray-900 border border-gray-800 rounded-2xl p-5">
             <h2 className="text-white font-semibold mb-4">☕ Maven Packages</h2>
-            <MavenReleases stack={stack} />
+            <MavenReleases />
           </div>
       </div>
     </div>

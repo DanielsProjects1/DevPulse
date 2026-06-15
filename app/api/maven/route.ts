@@ -1,23 +1,12 @@
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const stack = searchParams.get("stack") || "Java";
+export async function GET() {
+  const res = await fetch("https://ekkoe.vercel.app/api/v1/apis/latest-maven-releases", {
+    headers: { Authorization: `Bearer ${process.env.EKKOE_API_KEY}` },
+    next: { revalidate: 3600 },
+  });
 
-  const r = await fetch(
-    `https://search.maven.org/solrsearch/select?q=${stack.toLowerCase()}&rows=10&wt=json`,
-    { next: { revalidate: 3600 } }
-  );
+  if (!res.ok) return Response.json({ error: "Ekkoe API failed" }, { status: res.status });
 
-  if (!r.ok) return Response.json({ error: "Maven API failed" }, { status: r.status });
+  const { data } = await res.json();
 
-  const json = await r.json();
-
-  const packages = json.response.docs.map((doc: any) => ({
-    id: doc.id,
-    name: doc.a,
-    group: doc.g,
-    version: doc.latestVersion,
-    url: `https://search.maven.org/artifact/${doc.g}/${doc.a}`,
-  }));
-
-  return Response.json({ packages });
+  return Response.json({ answer: data.answer });
 }
